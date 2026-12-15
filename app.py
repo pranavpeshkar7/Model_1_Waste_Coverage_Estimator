@@ -1,4 +1,5 @@
 """
+python -m streamlit run app.py
 app.py - STEP 3. Upload an image -> trained model segments waste ->
   (1) yellow outline image, (2) black-highlight image, (3) waste coverage % and
   WASTE / NON-WASTE verdict.
@@ -103,3 +104,7 @@ with st.expander("Details"):
     st.write(f"Detected regions: {n_regions}")
     st.write(f"Waste area: {cov:.1f}% of the image")
     st.write(f"Confidence {conf:.2f}, inference size {imgsz}, weights {weights}")
+
+from spatial_assessment import show_spatial_assessment
+
+show_spatial_assessment(img, union)
