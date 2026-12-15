@@ -105,6 +105,6 @@ with st.expander("Details"):
     st.write(f"Waste area: {cov:.1f}% of the image")
     st.write(f"Confidence {conf:.2f}, inference size {imgsz}, weights {weights}")
 
-from spatial_assessment import show_spatial_assessment
+from spatial.spatial_assessment import show_spatial_assessment
 
 show_spatial_assessment(img, union)
