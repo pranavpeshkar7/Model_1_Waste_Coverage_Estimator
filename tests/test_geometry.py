@@ -2,7 +2,7 @@
 import numpy as np
 from PIL import Image, ImageOps
 from ultralytics import YOLO
-from geometry_estimator import GeometryEstimator
+from spatial.geometry_estimator import GeometryEstimator
 
 # Load image
 image = ImageOps.exif_transpose(
@@ -236,7 +236,7 @@ overlay[full_plane_mask] = (
 Image.fromarray(overlay).save("full_ground_plane.jpg")
 
 
-from coverage_normalizer import normalize_coverage
+from spatial.coverage_normalizer import normalize_coverage
 
 normalization = normalize_coverage(
     coverage=coverage,

@@ -9,7 +9,7 @@ import numpy as np
 
 def assess_spatial_geometry(image, waste_mask, geometry):
     """Return experimental measurements from aligned geometry and waste mask."""
-    from coverage_normalizer import normalize_coverage
+    from spatial.coverage_normalizer import normalize_coverage
 
     waste = np.asarray(waste_mask, dtype=bool)
     depth = np.asarray(geometry['depth'])
@@ -106,7 +106,7 @@ def assess_spatial_geometry(image, waste_mask, geometry):
 def show_spatial_assessment(image, waste_mask):
     """Streamlit section; call after the existing segmentation is complete."""
     import streamlit as st
-    from geometry_estimator import GeometryEstimator
+    from spatial.geometry_estimator import GeometryEstimator
 
     st.divider()
     st.header('Spatial Normalization — Experimental V1')

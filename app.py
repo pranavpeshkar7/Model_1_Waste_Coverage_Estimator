@@ -24,7 +24,13 @@ st.set_page_config(page_title="Waste detector", layout="wide")
 st.title("Waste / non-waste detector")
 
 with st.sidebar:
-    weights = st.text_input("Model weights", "best_stage4.pt")
+    weights = st.selectbox(
+    "Select model",
+    [
+        "weights/best_yolo26s_waste_fresh.pt",
+        "weights/best_stage4.pt"
+    ]
+    )
     conf = st.slider("Detection confidence", 0.05, 0.90, 0.35, 0.05)
     imgsz = st.select_slider("Inference size", [640, 800, 1024, 1280], value=1024)
     st.markdown("**Image-level verdict**")
