@@ -22,9 +22,9 @@ with st.sidebar:
     weights = st.selectbox(
         "Select model",
         [
-            "weights/best.pt",
+            "weights/best_yolo26.pt",
             "weights/best_yolo26s_waste_fresh.pt",
-            "weights/best_stage4.pt",
+            "weights/best_yolov8.pt",
         ],
     )
     conf = st.slider("Detection confidence", 0.05, 0.90, 0.35, 0.05)
