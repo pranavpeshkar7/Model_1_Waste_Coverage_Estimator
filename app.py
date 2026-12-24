@@ -1,18 +1,11 @@
-"""
-python -m streamlit run app.py
-app.py - STEP 3. Upload an image -> trained model segments waste ->
-  (1) yellow outline image, (2) black-highlight image, (3) waste coverage % and
-  WASTE / NON-WASTE verdict.
+"""EcoVision AI waste / non-waste detector.
 
-Run on your own machine (CPU is fine, ~1-3 s per image):
-  pip install streamlit ultralytics opencv-python-headless pillow
-  streamlit run app.py          # put best_stage4.pt next to this file
-
-Defaults come from the stage-4 test on held-out images:
-  confidence 0.35 -> 5% of never-seen clean images flagged, mean clean coverage 0.2%.
+Run: python -m streamlit run app.py
+Place the selected model checkpoint in the weights/ folder next to this file.
+The existing spatial/ module is used for spatial assessment.
 """
 import io
-import os
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -20,16 +13,19 @@ import streamlit as st
 from PIL import Image, ImageOps
 from ultralytics import YOLO
 
+BASE_DIR = Path(__file__).resolve().parent
+
 st.set_page_config(page_title="Waste detector", layout="wide")
 st.title("Waste / non-waste detector")
 
 with st.sidebar:
     weights = st.selectbox(
-    "Select model",
-    [
-        "weights/best_yolo26s_waste_fresh.pt",
-        "weights/best_stage4.pt"
-    ]
+        "Select model",
+        [
+            "weights/best.pt",
+            "weights/best_yolo26s_waste_fresh.pt",
+            "weights/best_stage4.pt",
+        ],
     )
     conf = st.slider("Detection confidence", 0.05, 0.90, 0.35, 0.05)
     imgsz = st.select_slider("Inference size", [640, 800, 1024, 1280], value=1024)
@@ -49,10 +45,18 @@ def png_bytes(arr):
     return buf.getvalue()
 
 
-if not os.path.exists(weights):
-    st.error(f"'{weights}' not found. Copy best_stage4.pt next to app.py.")
+weights_path = BASE_DIR / weights
+if not weights_path.is_file():
+    st.error(f"Model weights not found: {weights_path}")
+    st.info("Place the selected .pt file inside the weights folder next to app.py.")
     st.stop()
-model = load_model(weights)
+
+# Initialize the selected model before any call to model.predict().
+try:
+    model = load_model(str(weights_path))
+except Exception as exc:
+    st.error(f"Could not load {weights_path.name}: {exc}")
+    st.stop()
 
 file = st.file_uploader("Upload an image", type=["jpg", "jpeg", "png", "webp"])
 if file is None:
