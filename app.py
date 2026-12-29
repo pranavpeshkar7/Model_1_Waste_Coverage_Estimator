@@ -22,9 +22,8 @@ with st.sidebar:
     weights = st.selectbox(
         "Select model",
         [
-            "weights/best_yolo26.pt",
-            "weights/best_yolo26s_waste_fresh.pt",
-            "weights/best_yolov8.pt",
+            "weights/best_yolo26_2.pt",
+            "weights/best_yolo26_1.pt"
         ],
     )
     conf = st.slider("Detection confidence", 0.05, 0.90, 0.35, 0.05)
@@ -115,6 +114,6 @@ with st.expander("Details"):
     st.write(f"Waste area: {cov:.1f}% of the image")
     st.write(f"Confidence {conf:.2f}, inference size {imgsz}, weights {weights}")
 
-from spatial.spatial_assessment import show_spatial_assessment
+from spatial.spatial_assessment_v2 import show_spatial_assessment
 
-show_spatial_assessment(img, union)
+show_spatial_assessment(img, union, detector_imgsz=imgsz)
