@@ -1,0 +1,35 @@
+# Python virtual environments
+/waste/
+/waste_old/
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Data and Colab files (large, not for the repo)
+Colab_Files/
+Dataset/
+Model_weights_archive
+waste_zip_files/
+no_waste_resized/
+waste_resized/
+waste_ds_*/
+*.zip
+
+# Training outputs
+runs/
+waste_runs/
+work/
+
+# Model weights: allow the legacy checkpoint and files directly in /weights/
+*.pt
+!best_stage4.pt
+!/weights/*.pt
+
+# Editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
