@@ -113,7 +113,3 @@ with st.expander("Details"):
     st.write(f"Detected regions: {n_regions}")
     st.write(f"Waste area: {cov:.1f}% of the image")
     st.write(f"Confidence {conf:.2f}, inference size {imgsz}, weights {weights}")
-
-from spatial.spatial_assessment_v2 import show_spatial_assessment
-
-show_spatial_assessment(img, union, detector_imgsz=imgsz)
